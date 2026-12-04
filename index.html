@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DefectLoop · Sewing quality</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#173237;background:#eef3ed}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:#0e2227;color:#fff;padding:20px max(5vw,20px);display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+header strong{color:#dbfa86;font-size:1.35rem}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#e5efe9}
+main{max-width:1100px;margin:auto;padding:36px 22px 60px}
+h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1;margin:.45em 0}
+h2,p{margin-top:0}
+.note{color:#405b56}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:28px 0}
+.stats article,section{background:#fff;border:1px solid #d4e0d3;border-radius:16px;padding:23px}
+.stats strong{display:block;margin-top:7px;font-size:1.9rem}
+section+section{margin-top:16px}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:12px 10px;border-bottom:1px solid #d4e0d3}
+th{font-size:.87rem}
+.scroll{overflow:auto}
+.alert{background:#f6edbe;color:#58440c;padding:3px 8px;border-radius:6px;white-space:nowrap}
+details{margin-top:18px;line-height:1.55}
+summary{cursor:pointer;font-weight:700}
+a:focus-visible,summary:focus-visible{outline:3px solid #5b8a3a;outline-offset:5px}
+</style>
+</head>
+<body>
+<header><strong>DefectLoop</strong><nav aria-label="Workflow"><a href="#inspection">Inspection</a><a href="#review">Review alert</a><a href="#recheck">Recheck</a></nav></header>
+<main>
+<p class="note">Round 1 mockup · Fictional example data</p>
+<h1>Sewing quality board</h1>
+<p class="note">Gazipur pilot scenario · Morning shift · Crew-neck knit shirt</p>
+<div class="stats">
+<article>Latest sample checked<strong>80 units</strong></article>
+<article>Skipped stitches in latest sample<strong>6</strong></article>
+<article>Open alerts for this line<strong>1</strong></article>
+</div>
+<section id="inspection">
+<h2>1. Record inspection</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Sample</th><th scope="col">Line</th><th scope="col">Operation</th><th scope="col">Units checked</th><th scope="col">Skipped stitches</th></tr></thead>
+<tbody><tr><td>09:10</td><td>Line 04</td><td>Sleeve attachment</td><td>80</td><td>5</td></tr><tr><td>09:40</td><td>Line 04</td><td>Sleeve attachment</td><td>80</td><td>6</td></tr></tbody>
+</table></div>
+</section>
+<section id="review">
+<h2>2. Review alert</h2>
+<p><span class="alert">Needs supervisor review</span></p>
+<p>Skipped stitches increased from 5 to 6 across two samples of 80 on Line 04.</p>
+<details><summary>View suggested inspection and example action</summary>
+<p>Check the needle and threading at sleeve attachment. Record the actual cause after inspecting the machine.</p>
+<p><strong>Example action</strong> · Replaced a worn needle at 09:55. Line supervisor assigned a recheck.</p>
+</details>
+</section>
+<section id="recheck">
+<h2>3. Recheck the operation</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Sample</th><th scope="col">Units checked</th><th scope="col">Skipped stitches</th><th scope="col">Status</th></tr></thead>
+<tbody><tr><td>10:20</td><td>80</td><td>1</td><td>Supervisor review pending</td></tr></tbody>
+</table></div>
+</section>
+</main>
+</body>
+</html>

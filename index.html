@@ -27,7 +27,7 @@ th{font-size:.87rem}
 .alert{background:#f6edbe;color:#58440c;padding:3px 8px;border-radius:6px;white-space:nowrap}
 details{margin-top:18px;line-height:1.55}
 summary{cursor:pointer;font-weight:700}
-a:focus-visible,summary:focus-visible{outline:3px solid #5b8a3a;outline-offset:5px}
+a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid #5b8a3a;outline-offset:5px}
 </style>
 </head>
 <body>
@@ -35,15 +35,15 @@ a:focus-visible,summary:focus-visible{outline:3px solid #5b8a3a;outline-offset:5
 <main>
 <p class="note">Round 1 mockup · Fictional example data</p>
 <h1>Sewing quality board</h1>
-<p class="note">Gazipur pilot scenario · Morning shift · Crew-neck knit shirt</p>
+<p class="note">Fictional Gazipur scenario · Morning shift · Crew-neck knit shirt</p>
 <div class="stats">
-<article>Latest sample checked<strong>80 units</strong></article>
-<article>Skipped stitches in latest sample<strong>6</strong></article>
-<article>Open alerts for this line<strong>1</strong></article>
+<article>09:40 inspection sample<strong>80 units</strong></article>
+<article>Skipped-stitch events at 09:40<strong>6</strong></article>
+<article>Alerts awaiting supervisor review<strong>1</strong></article>
 </div>
 <section id="inspection">
-<h2>1. Record inspection</h2>
-<div class="scroll"><table>
+<h2 id="inspection-heading">1. Compare inspections</h2>
+<div class="scroll" role="region" aria-labelledby="inspection-heading" tabindex="0"><table>
 <thead><tr><th scope="col">Sample</th><th scope="col">Line</th><th scope="col">Operation</th><th scope="col">Units checked</th><th scope="col">Skipped stitches</th></tr></thead>
 <tbody><tr><td>09:10</td><td>Line 04</td><td>Sleeve attachment</td><td>80</td><td>5</td></tr><tr><td>09:40</td><td>Line 04</td><td>Sleeve attachment</td><td>80</td><td>6</td></tr></tbody>
 </table></div>
@@ -51,15 +51,16 @@ a:focus-visible,summary:focus-visible{outline:3px solid #5b8a3a;outline-offset:5
 <section id="review">
 <h2>2. Review alert</h2>
 <p><span class="alert">Needs supervisor review</span></p>
-<p>Skipped stitches increased from 5 to 6 across two samples of 80 on Line 04.</p>
+<p>The 09:10 and 09:40 inspections each checked 80 units. Skipped-stitch events went from 5 to 6, or from 6.25 to 7.50 events per 100 units.</p>
 <details><summary>View suggested inspection and example action</summary>
 <p>Check the needle and threading at sleeve attachment. Record the actual cause after inspecting the machine.</p>
-<p><strong>Example action</strong> · Replaced a worn needle at 09:55. Line supervisor assigned a recheck.</p>
+<p><strong>Example action</strong> · Replaced a worn needle at 09:55 and assigned a recheck.</p>
 </details>
 </section>
 <section id="recheck">
-<h2>3. Recheck the operation</h2>
-<div class="scroll"><table>
+<h2 id="recheck-heading">3. Recheck the operation</h2>
+<p class="note">The 10:20 sample recorded 1 event in 80 units, or 1.25 per 100. The supervisor still needs to review it.</p>
+<div class="scroll" role="region" aria-labelledby="recheck-heading" tabindex="0"><table>
 <thead><tr><th scope="col">Sample</th><th scope="col">Units checked</th><th scope="col">Skipped stitches</th><th scope="col">Status</th></tr></thead>
 <tbody><tr><td>10:20</td><td>80</td><td>1</td><td>Supervisor review pending</td></tr></tbody>
 </table></div>
